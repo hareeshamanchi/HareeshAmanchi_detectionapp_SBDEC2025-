@@ -19,206 +19,53 @@ from PIL import Image as PILImage
 import matplotlib.pyplot as plt
 
 def apply_custom_css():
-    """Apply custom CSS styling to the Streamlit app"""
+    """Premium light theme shared by all pages."""
     st.markdown("""
     <style>
-    /* Import Google Fonts */
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+Pro:wght@300;400;600&display=swap');
-    
-    /* Main app styling */
-    .main {
-        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-        font-family: 'Source Sans Pro', sans-serif;
-        color: #2c3e50;
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500;600&display=swap');
+
+    :root { --bg: #fbf8f2; --card: #ffffff; --gold: #9a7632; --gold-dark: #6f531c; --gold-soft: #f3e8cf; --text: #1f1b14; --muted: #6b6459; --line: rgba(154,118,50,.18); }
+
+    .stApp {
+        background:
+            radial-gradient(900px 520px at 85% -8%, rgba(214,178,104,.20), transparent 70%),
+            var(--bg);
+        color: var(--text); font-family: 'Inter', sans-serif;
     }
-    
-    /* Ensure text visibility */
-    .main h1, .main h2, .main h3, .main h4, .main h5, .main h6 {
-        color: #2c3e50 !important;
-        font-weight: 600;
-    }
-    
-    .main p, .main div, .main span {
-        color: #2c3e50 !important;
-    }
-    
-    /* Streamlit main content area */
-    .stApp > div > div > div > div {
-        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-    }
-    
-    /* Header styling */
-    .main-header {
-        background: linear-gradient(135deg, #2c3e50 0%, #34495e 50%, #2c3e50 100%);
-        padding: 2rem;
-        border-radius: 15px;
-        margin-bottom: 2rem;
-        text-align: center;
-        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-        border: 3px solid #ffffff;
-    }
-    
-    .main-header h1 {
-        color: #ffffff !important;
-        font-family: 'Playfair Display', serif;
-        font-size: 3rem;
-        font-weight: bold;
-        margin: 0;
-        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.8);
-        letter-spacing: 2px;
-    }
-    
-    .main-header p {
-        color: #ecf0f1 !important;
-        font-size: 1.3rem;
-        font-weight: 600;
-        margin: 1rem 0 0 0;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
-        letter-spacing: 1px;
-    }
-    
-    /* Card styling */
-    .info-card {
-        background: white;
-        padding: 1.5rem;
-        border-radius: 15px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        border-left: 5px solid #8b4513;
-        margin: 1rem 0;
-    }
-    
-    .detection-card {
-        background: white;
-        padding: 1rem;
-        border-radius: 10px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        margin: 0.5rem 0;
-        border: 1px solid #e0e0e0;
-    }
-    
-    /* Button styling */
-    .stButton > button {
-        background: linear-gradient(90deg, #8b4513 0%, #cd853f 100%);
-        color: white;
-        border: none;
-        border-radius: 25px;
-        padding: 0.5rem 1.5rem;
-        font-weight: 600;
-        transition: all 0.3s ease;
-    }
-    
-    .stButton > button:hover {
-        background: linear-gradient(90deg, #654321 0%, #a0522d 100%);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    }
-    
-    /* Sidebar styling */
-    .css-1d391kg {
-        background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
-    }
-    
-    /* Sidebar navigation styling */
-    .stSidebar {
-        background: linear-gradient(180deg, #2c3e50 0%, #34495e 100%);
-    }
-    
-    /* Metric styling */
-    .metric-container {
-        background: white;
-        padding: 1rem;
-        border-radius: 10px;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        text-align: center;
-        margin: 0.5rem;
-    }
-    
-    /* Progress bar styling */
-    .stProgress .st-bo {
-        background: #8b4513;
-    }
-    
-    /* File uploader styling */
-    .stFileUploader > div > div {
-        background: white;
-        border-radius: 10px;
-        border: 2px dashed #8b4513;
-    }
-    
-    /* Success/Error messages */
-    .stSuccess {
-        background: #d4edda;
-        border: 1px solid #c3e6cb;
-        border-radius: 5px;
-        padding: 1rem;
-        color: #155724 !important;
-    }
-    
-    .stError {
-        background: #f8d7da;
-        border: 1px solid #f5c6cb;
-        border-radius: 5px;
-        padding: 1rem;
-        color: #721c24 !important;
-    }
-    
-    .stInfo {
-        background: #d1ecf1;
-        border: 1px solid #bee5eb;
-        border-radius: 5px;
-        padding: 1rem;
-        color: #0c5460 !important;
-    }
-    
-    .stWarning {
-        background: #fff3cd;
-        border: 1px solid #ffeaa7;
-        border-radius: 5px;
-        padding: 1rem;
-        color: #856404 !important;
-    }
-    
-    /* Ensure all Streamlit text is visible */
-    .stMarkdown, .stText, .stSelectbox, .stTextInput, .stTextArea {
-        color: #2c3e50 !important;
-    }
-    
-    /* Make sure tables are visible */
-    .stDataFrame, .stTable {
-        color: #2c3e50 !important;
-    }
-    
-    /* Additional visibility improvements */
-    .stMarkdown h1, .stMarkdown h2, .stMarkdown h3, .stMarkdown h4, .stMarkdown h5, .stMarkdown h6 {
-        color: #2c3e50 !important;
-        font-weight: 600;
-    }
-    
-    .stMarkdown p, .stMarkdown div, .stMarkdown span {
-        color: #2c3e50 !important;
-    }
-    
-    /* Streamlit widgets */
-    .stSelectbox label, .stTextInput label, .stTextArea label, .stFileUploader label {
-        color: #2c3e50 !important;
-        font-weight: 600;
-    }
-    
-    /* Radio buttons and checkboxes */
-    .stRadio label, .stCheckbox label {
-        color: #2c3e50 !important;
-    }
-    
-    /* Metrics */
-    .metric-container {
-        background: white;
-        border: 2px solid #2c3e50;
-        color: #2c3e50 !important;
-    }
-    
-    .metric-container > div {
-        color: #2c3e50 !important;
-    }
+    header[data-testid="stHeader"] { background: transparent; }
+    .block-container { max-width: 1140px; padding-top: 3.5rem; }
+    .stApp h1, .stApp h2, .stApp h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 500; color: var(--text); }
+    [data-testid="stHeaderActionElements"] { display: none; }
+
+    /* Sidebar */
+    section[data-testid="stSidebar"] { background: #f5efe3; border-right: 1px solid var(--line); }
+    [data-testid="stSidebarNav"] a { border-radius: 10px; padding: .5rem .75rem; }
+    [data-testid="stSidebarNav"] a:hover { background: var(--card); }
+    [data-testid="stSidebarNav"] li:first-child a { font-size: 0; }
+    [data-testid="stSidebarNav"] li:first-child a * { display: none; }
+    [data-testid="stSidebarNav"] li:first-child a::after { content: "Home"; font-size: .875rem; color: var(--text); }
+
+    /* Page header */
+    .main-header { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 20px; padding: 2.2rem 2rem; margin-bottom: 2rem; text-align: center; box-shadow: 0 18px 40px -28px rgba(120,90,30,.4); }
+    .stApp .main-header h1 { font-size: 2.6rem; margin: 0; padding: 0; }
+    .main-header p { color: var(--muted); font-size: 1.05rem; margin: .8rem 0 0; }
+
+    /* Cards */
+    .info-card, .detection-card, [data-testid="stMetric"] { background: var(--card); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 14px 32px -26px rgba(120,90,30,.45); }
+    .info-card { padding: 1.5rem 1.7rem; margin: 1rem 0; border-left: 4px solid var(--gold); }
+    .detection-card { padding: 1rem; margin: .5rem 0; }
+    [data-testid="stMetric"] { padding: 1rem 1.2rem; }
+
+    /* Buttons */
+    .stButton > button, .stDownloadButton > button { background: var(--card); color: var(--gold-dark); border: 1px solid var(--line); border-radius: 99px; padding: .55rem 1.5rem; font-weight: 500; transition: .3s; }
+    .stButton > button:hover, .stDownloadButton > button:hover { border-color: var(--gold); color: var(--gold-dark); background: #fdf8ec; transform: translateY(-2px); }
+    .stButton > button[kind="primary"], [data-testid="stBaseButton-primary"] { background: linear-gradient(135deg, #a9843c, #7d5c20); color: #fff; border-color: transparent; }
+    .stButton > button[kind="primary"]:hover, [data-testid="stBaseButton-primary"]:hover { background: linear-gradient(135deg, #96742f, #6a4d18); color: #fff; }
+
+    /* Uploader, expanders, tabs */
+    [data-testid="stFileUploaderDropzone"] { background: var(--card); border: 1.5px dashed rgba(154,118,50,.55); border-radius: 16px; }
+    [data-testid="stExpander"] details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+    .stTabs [data-baseweb="tab"][aria-selected="true"] { color: var(--gold-dark); }
     </style>
     """, unsafe_allow_html=True)
 
